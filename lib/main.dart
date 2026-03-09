@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gallery_app/screens/pokemon_screen.dart';
+import 'package:gallery_app/screens/search_screen.dart';
 import 'package:flutter/services.dart';
 
 void main() async {
@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: PokemonScreen(),
+      home: SearchScreen(),
     );
   }
 }

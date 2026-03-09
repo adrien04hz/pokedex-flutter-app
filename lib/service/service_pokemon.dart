@@ -6,7 +6,7 @@ class ServicePokemon {
 
     Future<Pokemon> fetchPokemon( String nombre ) async {
         final pokemonUrl = Uri.parse('https://pokeapi.co/api/v2/pokemon/${nombre.toLowerCase()}');
-        final speciesUrl = Uri.parse('https://pokeapi.co/api/v2/pokemon-species/${nombre.toLowerCase()}');
+        final speciesUrl = Uri.parse('https://pokeapi.co/api/v2/pokemon-species/${nombre.toLowerCase()}/');
 
         final pokemonResponse = await http.get(pokemonUrl);
         final speciesResponse = await http.get(speciesUrl);
