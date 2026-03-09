@@ -119,7 +119,44 @@ class PokemonDetailScreen extends StatelessWidget {
                 child: Icon(Icons.arrow_back),
               ),
             ),
+
+            Positioned(
+              top: 0,
+              left: 24,
+              child: Row(
+                children: pokemonTypes.map((type) => Padding(
+                  padding: const EdgeInsets.only(right: 10.0, top: 150.0),
+                  child: TypeBadge(type: type),
+                )).toList(),
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class TypeBadge extends StatelessWidget {
+  final String type;
+
+  const TypeBadge({super.key, required this.type});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: Color(0xFFB1B2B5),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        type,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: Colors.white,
+          fontFamily: 'Montserrat',
         ),
       ),
     );
