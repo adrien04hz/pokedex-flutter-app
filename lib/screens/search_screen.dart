@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gallery_app/models/pokemon.dart';
 import 'package:gallery_app/service/service_pokemon.dart';
 import 'package:flutter/material.dart';
