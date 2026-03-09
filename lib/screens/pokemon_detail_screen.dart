@@ -62,14 +62,50 @@ class PokemonDetailScreen extends StatelessWidget {
     }
   }
 
-  Widget _infoRow(String title, String value) {
+  Widget _infoRow(String? title, List<String>? value, String? subtitle) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: 32,
         children: [
-          Text(title, style: TextStyle(color: Colors.grey)),
-          Text(value),
+
+          if (title != null)
+          SizedBox(
+            width: 100,
+            child: Text(
+              title, 
+              style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: Colors.grey
+              ),
+            ),
+          ),
+          
+          if (value != null)
+          Text(
+            value.join(', '),
+            style: TextStyle(
+              fontFamily: 'Montserrat',
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: Colors.black
+            ),
+          ),
+
+          if (subtitle != null)
+          Text(
+            subtitle,
+            style: TextStyle(
+              fontFamily: 'Montserrat',
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              color: Colors.black
+            ),
+          ),
         ],
       ),
     );
@@ -215,9 +251,12 @@ class PokemonDetailScreen extends StatelessWidget {
                             padding: EdgeInsets.all(24),
                             child: Column(
                               children: [
-                                _infoRow("Species", "Transform Pokémon"),
-                                _infoRow("Height", "0.30 m"),
-                                _infoRow("Weight", "4 kg"),
+                                _infoRow("Species", ["Transform Pokémon"], null),
+                                _infoRow("Height", ["0.30 m"], null),
+                                _infoRow("Weight", ["4 kg"], null),
+                                _infoRow("Abilities", pokemonAbilities, null),
+                                _infoRow(null, null, "Breeding"),
+
                               ],
                             ),
                           ),
