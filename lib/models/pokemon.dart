@@ -9,15 +9,15 @@ class Pokemon {
     required this.imageURL
   });
 
-  factory Pokemon.fromJSON(Map<String, dynamic> json) {
-    final abilitiesList = (json["abilities"] as List).map(
+  factory Pokemon.fromJSON(Map<String, dynamic> pokemonJSON, Map<String, dynamic> speciesJSON) {
+    final abilitiesList = (pokemonJSON["abilities"] as List).map(
       ( item ) => item['ability']['name'] as String,
     ).toList();
 
-    final image = json['sprites']['other']['dream_world']['front_default'];
+    final image = pokemonJSON['sprites']['other']['dream_world']['front_default'];
 
     return Pokemon(
-      name: json['name'],
+      name: pokemonJSON['name'],
       abilities: abilitiesList,
       imageURL: image,
     );
