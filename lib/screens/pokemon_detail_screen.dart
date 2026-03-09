@@ -9,7 +9,14 @@ class PokemonDetailScreen extends StatelessWidget {
   final String pokemonName = 'Ditto';
   final List<String> pokemonTypes = ['Normal', 'Water', 'Fire'];
   final List<String> pokemonAbilities = ['Limber', 'Imposter'];
-  
+  final List<String> moves = ['Transform', 'Struggle', 'Double-Edge', 'Metronome'];
+  final List<String> images = [
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/132.png',
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/132.png',
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png',
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/132.png'
+  ];
+
   PokemonDetailScreen({super.key});
 
   @override
