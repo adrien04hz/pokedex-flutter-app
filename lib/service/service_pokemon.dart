@@ -5,13 +5,17 @@ import '../models/pokemon.dart';
 class ServicePokemon {
 
     Future<Pokemon> fetchPokemon( String nombre ) async {
-        final url = Uri.parse('https://pokeapi.co/api/v2/pokemon/${nombre.toLowerCase()}');
+        final pokemonUrl = Uri.parse('https://pokeapi.co/api/v2/pokemon/${nombre.toLowerCase()}');
+        final speciesUrl = Uri.parse('https://pokeapi.co/api/v2/pokemon-species/${nombre.toLowerCase()}');
 
-        final response = await http.get(url);
+        final pokemonResponse = await http.get(pokemonUrl);
+        final speciesResponse = await http.get(speciesUrl);
 
-        if (response.statusCode == 200) {
-            final jsonData = jsonDecode(response.body);
-            return Pokemon.fromJSON(jsonData);
+        if (pokemonResponse.statusCode == 200 && speciesResponse.statusCode == 200) {
+            final pokemonJsonData = jsonDecode(pokemonResponse.body);
+            final speciesJsonData = jsonDecode(speciesResponse.body);
+
+            return Pokemon.fromJSON(pokemonJsonData, speciesJsonData);
         } else {
             throw Exception('Failed to load Pokemon');
         }
