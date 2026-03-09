@@ -57,7 +57,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 children: const [
 
                   Text(
-                    "ACERCA DE",
+                    "ABOUT",
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w500,
@@ -68,7 +68,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   SizedBox(height: 16),
 
                   Text(
-                    "GravyRinth",
+                    "Pokémon Searcher",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
@@ -79,7 +79,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   SizedBox(height: 12),
 
                   Text(
-                    "Completa cada laberinto inclinando tu dispositivo. ¡Desafía tus habilidades y diviértete!",
+                    "Search for your favorite Pokémon and discover their details!",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white70,
@@ -90,7 +90,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   SizedBox(height: 20),
 
                   Text(
-                    "Desarrollado por:",
+                    "Developed by:",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
@@ -110,7 +110,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   SizedBox(height: 20),
 
                   Text(
-                    "Versión: 1.0.0",
+                    "Version: 1.0.0",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white70,
