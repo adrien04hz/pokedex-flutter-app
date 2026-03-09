@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gallery_app/screens/pokemon_detail_screen.dart';
 import 'package:flutter/services.dart';
-
+import 'package:gallery_app/screens/search_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   

@@ -62,6 +62,19 @@ class PokemonDetailScreen extends StatelessWidget {
     }
   }
 
+  Widget _infoRow(String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(title, style: TextStyle(color: Colors.grey)),
+          Text(value),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -171,6 +184,52 @@ class PokemonDetailScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 10.0, top: 150.0),
                   child: TypeBadge(type: type),
                 )).toList(),
+              ),
+            ),
+
+            Positioned(
+              top: MediaQuery.of(context).size.height / 2 + 45,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: DefaultTabController(
+                length: 4,
+                child: Column(
+                  children: [
+                    TabBar(
+                      labelColor: Colors.black,
+                      indicatorColor: Colors.blue,
+                      tabs: const [
+                        Tab(text: "About"),
+                        Tab(text: "Base Stats"),
+                        Tab(text: "Moves"),
+                        Tab(text: "Gallery"),
+                      ],
+                    ),
+
+                    Expanded(
+                      child: TabBarView(
+                        children: [
+                          // About Tab
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Column(
+                              children: [
+                                _infoRow("Species", "Transform Pokémon"),
+                                _infoRow("Height", "0.30 m"),
+                                _infoRow("Weight", "4 kg"),
+                              ],
+                            ),
+                          ),
+
+                          Center(child: Text("Base Stats")),
+                          Center(child: Text("Moves")),
+                          Center(child: Text("Gallery")),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
