@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:gallery_app/constants/constants.dart';
+import 'package:gallery_app/constants/constants.dart' as constants;
 import 'package:flutter_svg/flutter_svg.dart';
 
 
@@ -19,10 +19,53 @@ class PokemonDetailScreen extends StatelessWidget {
 
   PokemonDetailScreen({super.key});
 
+  int colorBG() {
+    switch( pokemonTypes[0].toLowerCase() ) {
+      case 'normal':
+        return constants.normal;
+      case 'fire':
+        return constants.fire;
+      case 'water':
+        return constants.water;
+      case 'electric':
+        return constants.electric;
+      case 'grass':
+        return constants.grass;
+      case 'ice':
+        return constants.ice;
+      case 'fighting':
+        return constants.fighting;
+      case 'poison':
+        return constants.poison;
+      case 'ground':
+        return constants.ground;
+      case 'flying':
+        return constants.flying;
+      case 'psychic':
+        return constants.psychic;
+      case 'bug':
+        return constants.bug;
+      case 'rock':
+        return constants.rock;
+      case 'ghost':
+        return constants.ghost;
+      case 'dragon':
+        return constants.dragon;
+      case 'dark':
+        return constants.dark;
+      case 'steel':
+        return constants.steel;
+      case 'fairy':
+        return constants.fairy;
+      default:
+        return constants.normal;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(normal),
+      backgroundColor: Color(colorBG()),
       body: Center(
         child: Stack(
           children: [
