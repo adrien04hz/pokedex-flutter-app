@@ -59,6 +59,20 @@ class PokemonDetailScreen extends StatelessWidget {
             ),
 
             Positioned(
+              top: 80,
+              left: 40,
+              child: Text(
+                pokemonName,
+                style: TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily: 'Montserrat',
+                ),
+              ),
+            ),
+
+            Positioned(
               top: MediaQuery.of(context).size.height /2 - 170,
               left: MediaQuery.of(context).size.width /2 - 150,
               child: SvgPicture.network(
