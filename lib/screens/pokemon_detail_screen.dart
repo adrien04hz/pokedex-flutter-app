@@ -27,14 +27,14 @@ class PokemonDetailScreen extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-              left: MediaQuery.of(context).size.width / 2 ,
-              top: MediaQuery.of(context).size.height /2 - 250,
+              left: MediaQuery.of(context).size.width / 2 + 20,
+              top: MediaQuery.of(context).size.height /2 - 230,
               child: Opacity(
                 opacity: 0.3,
                 child: Transform.rotate(
                   angle: 6.1626, // 45 grados en radianes
                   child: Transform.scale(
-                    scale: 1.3,
+                    scale: 1.2,
                     child: Image(
                       image: AssetImage('assets/images/game.png'),
                     ),
@@ -99,6 +99,24 @@ class PokemonDetailScreen extends StatelessWidget {
               child: SvgPicture.network(
                   'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg',
                   width: 300,
+              ),
+            ),
+
+            Positioned(
+              top: 20,
+              left: 12,
+              child: FloatingActionButton(
+                backgroundColor: Colors.transparent,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                splashColor: Colors.transparent,
+                hoverElevation: 0,
+                highlightElevation: 0,
+                shape: CircleBorder(),
+                onPressed: () {},
+                child: Icon(Icons.arrow_back),
               ),
             ),
           ],
