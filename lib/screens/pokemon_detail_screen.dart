@@ -297,7 +297,9 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                 hoverElevation: 0,
                 highlightElevation: 0,
                 shape: CircleBorder(),
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pop(context);
+                },
                 child: Icon(Icons.arrow_back),
               ),
             ),

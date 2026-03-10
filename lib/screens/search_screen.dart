@@ -21,7 +21,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void _buscar() {
     setState(() {
-      futurePokemon = _servicePokemon.fetchPokemon(_controller.text);
+      futurePokemon = _servicePokemon.fetchPokemon(_controller.text.trim().toLowerCase());
     });
   }
 
@@ -157,16 +157,18 @@ class _SearchScreenState extends State<SearchScreen> {
 
                             final pokemon = datos.data;
 
-                            return GestureDetector(
-                              onTap: () {
+                            if (pokemon != null) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => PokemonDetailScreen(pokemon: pokemon!),
+                                    builder: (context) => PokemonDetailScreen(pokemon: pokemon),
                                   ),
                                 );
-                              },
-                            );
+                              });
+                            }
+
+                            return const SizedBox(); // no mostramos nada
                           }
                         ),
                       ],
