@@ -68,12 +68,12 @@ class PokemonDetailScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: 32,
+        spacing: 18,
         children: [
 
           if (title != null)
           SizedBox(
-            width: 100,
+            width: 150,
             child: Text(
               title, 
               style: TextStyle(
@@ -97,13 +97,16 @@ class PokemonDetailScreen extends StatelessWidget {
           ),
 
           if (subtitle != null)
-          Text(
-            subtitle,
-            style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
-              color: Colors.black
+          Padding(
+            padding: const EdgeInsets.only(top: 15.0),
+            child: Text(
+              subtitle,
+              style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontSize: 20,
+                fontWeight: FontWeight.w500,
+                color: Colors.black
+              ),
             ),
           ),
         ],
@@ -256,6 +259,9 @@ class PokemonDetailScreen extends StatelessWidget {
                                 _infoRow("Weight", ["4 kg"], null),
                                 _infoRow("Abilities", pokemonAbilities, null),
                                 _infoRow(null, null, "Breeding"),
+                                _infoRow("Egg Groups", ["Ditto"], null),
+                                _infoRow("Egg Cycle", [20.toString()], null),
+                                _infoRow("Steps to Hatch", [255.toString()], null),
 
                               ],
                             ),
