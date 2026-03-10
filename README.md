@@ -1,39 +1,52 @@
-# Leer de la api
+# 📱 Pokédex Flutter App
 
-Sea:
-
-    a. https://pokeapi.co/api/v2/pokemon/charmander
-    b. https://pokeapi.co/api/v2/pokemon-species/4/
-
----
-
-- Nombre:  a['name']
-- Tipos: a['types']
-- Numero: a['id']
-- Main image: sprites.other.dream_world
-
----
-
-## About
-Leer los campos:
-
-1. `Species`: a['species']['url']['genera'] y encontrar aquel que sea "language" == 'en'.
-2. `Height`: a['height']
-3. `Weight`: a['weight']
-4. `Abilities`: a['abilities']
-
----
-
-5. `Egg groups`: a['species']['url'] leer 'egg_groups'
-6. `Egg cycle`: a['species']['url'] leer "hatch_counter"
-7. `Steps to hatch`: 6 * 255
+A simple Pokédex mobile application built with **Flutter** that allows users to search for Pokémon by name or National Pokédex number using the **PokéAPI**.
 
 
-## Base stats
-8. Leer a['stats']
+## 🧩 Features
 
-## Moves
-9. Leer a['moves']
+- Search Pokémon by **name or ID**
+- View Pokémon **detailed information**
+- Display **height, weight, species, and stats**
+- Clean and responsive **Flutter UI**
+- Pokémon images fetched dynamically from the API
+- Smooth navigation between screens
 
-## Gallery
-10. sprites.other.home y sprites.other['official-artwork']
+
+## 🛠 Technologies Used
+
+- **Flutter**
+- **Dart**
+- **PokéAPI**
+- **HTTP Requests**
+- **Material Design**
+
+
+## 📸 Previews
+
+<div align="center">
+  <img src="assets/public/home.jpg" alt="Main Menu" width="45%" style="margin-right: 10px;"/>
+  <img src="assets/public/about.jpg" alt="About" width="45%"/>
+</div>
+
+<div align="center">
+  <img src="assets/public/about_pokemon.jpg" alt="about_pokemon" width="45%" style="margin-right: 10px;"/>
+  <img src="assets/public/stats_pokemon.jpg" alt="stats" width="45%"/>
+</div>
+
+<div align="center">
+  <img src="assets/public/moves_pokemon.jpg" alt="moves" width="45%" style="margin-right: 10px;"/>
+  <img src="assets/public/images_pokemon.jpg" alt="images" width="45%"/>
+</div>
+
+<div align="center">
+  <img src="assets/public/fail.jpg" alt="fail" width="45%" style="margin-right: 10px;"/>
+</div>
+
+## 🧠 Author
+
+```bash
+Adrien Hernández Sánchez
+```
+Computer Engineering Student
+Universidad Tecnológica de la Mixteca
