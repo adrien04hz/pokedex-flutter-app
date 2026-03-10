@@ -252,7 +252,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                       Text(
                         pokemonName[0].toUpperCase() + pokemonName.substring(1),
                         style: TextStyle(
-                          fontSize: 40,
+                          fontSize: 32,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
                           fontFamily: 'Montserrat',
@@ -275,12 +275,14 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
               ),
             ),
 
-            Positioned(
-              top: MediaQuery.of(context).size.height /2 - 130,
-              left: MediaQuery.of(context).size.width /2 - 120,
-              child: SvgPicture.network(
-                  'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg',
-                  width: 240,
+            Align(
+              alignment: const Alignment(0, -0.23),
+              child: SizedBox(
+                width: 240,
+                height: 240,
+                child: SvgPicture.network(
+                  pokemon.mainImageURL,
+                ),
               ),
             ),
 
@@ -309,7 +311,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
               left: 24,
               child: Row(
                 children: pokemonTypes.map((type) => Padding(
-                  padding: const EdgeInsets.only(right: 10.0, top: 140.0),
+                  padding: const EdgeInsets.only(right: 10.0, top: 130.0),
                   child: TypeBadge(type: type),
                 )).toList(),
               ),
@@ -385,9 +387,9 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                                   _infoRow(title: "Species", value: [pokemon.species],),
                                   _infoRow(title: "Height", value: ["${(pokemon.height / 10)} m"],),
                                   _infoRow(title: "Weight", value: ["${(pokemon.weight / 10)} kg"],),
-                                  _infoRow(title: "Abilities", value: pokemonAbilities,),
+                                  _infoRow(title: "Abilities", value: [pokemonAbilities[0], pokemonAbilities[1]],),
                                   _infoRow(subtitle: "Breeding"),
-                                  _infoRow(title: "Egg Groups", value: pokemon.eggGroups,),
+                                  _infoRow(title: "Egg Groups", value: [pokemon.eggGroups[0]],),
                                   _infoRow(title: "Egg Cycle", value: [pokemon.eggCycle.toString()],),
                                   _infoRow(title: "Steps to Hatch", value: ["${pokemon.eggCycle * 255}"],),
 
