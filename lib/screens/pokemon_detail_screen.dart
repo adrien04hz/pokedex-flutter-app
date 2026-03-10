@@ -69,6 +69,7 @@ class PokemonDetailScreen extends StatelessWidget {
       List<String>? value, 
       String? subtitle,
       int? stat,
+      String? mainTitle,
     }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -137,7 +138,7 @@ class PokemonDetailScreen extends StatelessWidget {
               SizedBox(width: 10),
 
               Container(
-                width: 120,
+                width: 130,
                 height: 3,
                 decoration: BoxDecoration(
                   color: Colors.grey[300],
@@ -155,6 +156,20 @@ class PokemonDetailScreen extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+
+          if (mainTitle != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 0.0),
+            child: Text(
+              mainTitle,
+              style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+                color: Colors.black
+              ),
+            ),
           ),
         ],
       ),
@@ -396,7 +411,30 @@ class PokemonDetailScreen extends StatelessWidget {
                           ),
                           
                           
-                          Center(child: Text("Moves")),
+                          SingleChildScrollView(
+                            child: Padding(
+                              padding: EdgeInsets.all(24),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _infoRow(
+                                    mainTitle: "Moves (${moves.length})",
+                                  ),
+
+                                  SizedBox(height: 12),
+
+                                  Wrap(
+                                    children: moves.map((e) {
+                                      return Padding(
+                                        padding: EdgeInsets.only(right: 8, bottom: 10),
+                                        child: TypeBadge(type: e),
+                                      );
+                                    }).toList(),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                           Center(child: Text("Gallery")),
                         ],
                       ),
