@@ -3,6 +3,7 @@ import 'package:gallery_app/service/service_pokemon.dart';
 import 'package:flutter/material.dart';
 import 'package:gallery_app/constants/constants.dart';
 import 'package:gallery_app/screens/about_screen.dart';
+import 'package:gallery_app/screens/pokemon_detail_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -105,7 +106,10 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
 
                     TextButton(
-                      onPressed: _buscar,
+                      onPressed: () {
+                        FocusScope.of(context).unfocus();
+                        _buscar();
+                      },
                       style: TextButton.styleFrom(
                         backgroundColor: Colors.blue,
                         shape: RoundedRectangleBorder(
@@ -123,6 +127,51 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                       ),
                     ),
+
+                    if (futurePokemon != null)
+                    Column(
+                      children: [
+                        FutureBuilder(
+                          future: futurePokemon,
+                          builder: ( context, datos ) {
+                            if ( datos.connectionState == ConnectionState.waiting ) {
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  color: Colors.blue,
+                                ),
+                              );
+                            }
+
+                            if ( datos.hasError ) {
+                              return Center(
+                                child: Text('Pokémon not found',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontSize: 14,
+                                    fontFamily: 'Montserrat',
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              );
+                            }
+
+                            final pokemon = datos.data;
+
+                            return GestureDetector(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => PokemonDetailScreen(pokemon: pokemon!),
+                                  ),
+                                );
+                              },
+                            );
+                          }
+                        ),
+                      ],
+                    ),
+
                   ],
                 ),
               ),
