@@ -119,7 +119,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
           
           if (value != null)
           Text(
-            value.join(', '),
+            value.map((e) => e[0].toUpperCase() + e.substring(1)).join(', '),
             style: TextStyle(
               fontFamily: 'Montserrat',
               fontSize: 14,
@@ -453,7 +453,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                                     children: moves.map((e) {
                                       return Padding(
                                         padding: EdgeInsets.only(right: 8, bottom: 10),
-                                        child: TypeBadge(type: e),
+                                        child: TypeBadge(type: e[0].toUpperCase() + e.substring(1)),
                                       );
                                     }).toList(),
                                   ),

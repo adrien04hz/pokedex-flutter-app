@@ -165,6 +165,10 @@ class _SearchScreenState extends State<SearchScreen> {
                                     builder: (context) => PokemonDetailScreen(pokemon: pokemon),
                                   ),
                                 );
+
+                                setState(() {
+                                  futurePokemon = null;
+                                });
                               });
                             }
 
