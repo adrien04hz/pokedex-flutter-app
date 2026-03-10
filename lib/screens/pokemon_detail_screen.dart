@@ -237,13 +237,51 @@ class PokemonDetailScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     TabBar(
+                      unselectedLabelColor: Colors.grey ,
                       labelColor: Colors.black,
+                      dividerColor: Colors.transparent,
                       indicatorColor: Colors.blue,
                       tabs: const [
-                        Tab(text: "About"),
-                        Tab(text: "Base Stats"),
-                        Tab(text: "Moves"),
-                        Tab(text: "Gallery"),
+                        Tab(
+                          child: Text(
+                            "About",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Montserrat',
+                            ),
+                          ),
+                        ),
+                        Tab(
+                          child: Text(
+                            "Base Stats",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Montserrat',
+                            ),
+                          ),
+                        ),
+                        Tab(
+                          child: Text(
+                            "Moves",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Montserrat',
+                            ),
+                          ),
+                        ),
+                        Tab(
+                          child: Text(
+                            "Gallery",
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Montserrat',
+                            ),
+                          ),
+                        ),
                       ],
                     ),
 
