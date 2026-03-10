@@ -195,11 +195,11 @@ class PokemonDetailScreen extends StatelessWidget {
             ),
 
             Positioned(
-              top: MediaQuery.of(context).size.height /2 - 170,
-              left: MediaQuery.of(context).size.width /2 - 150,
+              top: MediaQuery.of(context).size.height /2 - 140,
+              left: MediaQuery.of(context).size.width /2 - 125,
               child: SvgPicture.network(
                   'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg',
-                  width: 300,
+                  width: 250,
               ),
             ),
 
@@ -251,7 +251,7 @@ class PokemonDetailScreen extends StatelessWidget {
                           child: Text(
                             "About",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 12,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Montserrat',
                             ),
@@ -261,7 +261,7 @@ class PokemonDetailScreen extends StatelessWidget {
                           child: Text(
                             "Base Stats",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 12,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Montserrat',
                             ),
@@ -271,7 +271,7 @@ class PokemonDetailScreen extends StatelessWidget {
                           child: Text(
                             "Moves",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 12,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Montserrat',
                             ),
@@ -281,7 +281,7 @@ class PokemonDetailScreen extends StatelessWidget {
                           child: Text(
                             "Gallery",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 12,
                               fontWeight: FontWeight.w400,
                               fontFamily: 'Montserrat',
                             ),
@@ -294,38 +294,42 @@ class PokemonDetailScreen extends StatelessWidget {
                       child: TabBarView(
                         children: [
                           // About Tab
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Column(
-                              children: [
-                                _infoRow(title: "Species", value: ["Transform Pokémon"],),
-                                _infoRow(title: "Height", value: ["0.30 m"],),
-                                _infoRow(title: "Weight", value: ["4 kg"],),
-                                _infoRow(title: "Abilities", value: pokemonAbilities,),
-                                _infoRow(subtitle: "Breeding"),
-                                _infoRow(title: "Egg Groups", value: ["Ditto"],),
-                                _infoRow(title: "Egg Cycle", value: [20.toString()],),
-                                _infoRow(title: "Steps to Hatch", value: [255.toString()],),
+                          SingleChildScrollView(
+                            child: Padding(
+                              padding: EdgeInsets.all(24),
+                              child: Column(
+                                children: [
+                                  _infoRow(title: "Species", value: ["Transform Pokémon"],),
+                                  _infoRow(title: "Height", value: ["0.30 m"],),
+                                  _infoRow(title: "Weight", value: ["4 kg"],),
+                                  _infoRow(title: "Abilities", value: pokemonAbilities,),
+                                  _infoRow(subtitle: "Breeding"),
+                                  _infoRow(title: "Egg Groups", value: ["Ditto"],),
+                                  _infoRow(title: "Egg Cycle", value: [20.toString()],),
+                                  _infoRow(title: "Steps to Hatch", value: [255.toString()],),
 
-                              ],
+                                ],
+                              ),
                             ),
                           ),
 
 
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Column(
-                              children: [
-                                _infoRow(title: "Species", value: ["Transform Pokémon"],),
-                                _infoRow(title: "Height", value: ["0.30 m"],),
-                                _infoRow(title: "Weight", value: ["4 kg"],),
-                                _infoRow(title: "Abilities", value: pokemonAbilities,),
-                                _infoRow(subtitle: "Breeding"),
-                                _infoRow(title: "Egg Groups", value: ["Ditto"],),
-                                _infoRow(title: "Egg Cycle", value: [20.toString()],),
-                                _infoRow(title: "Steps to Hatch", value: [255.toString()],),
+                          SingleChildScrollView(
+                            child: Padding(
+                              padding: EdgeInsets.all(24),
+                              child: Column(
+                                children: [
+                                  _infoRow(title: "Species", value: ["Transform Pokémon"],),
+                                  _infoRow(title: "Height", value: ["0.30 m"],),
+                                  _infoRow(title: "Weight", value: ["4 kg"],),
+                                  _infoRow(title: "Abilities", value: pokemonAbilities,),
+                                  _infoRow(subtitle: "Breeding"),
+                                  _infoRow(title: "Egg Groups", value: ["Ditto"],),
+                                  _infoRow(title: "Egg Cycle", value: [20.toString()],),
+                                  _infoRow(title: "Steps to Hatch", value: [255.toString()],),
 
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                           
