@@ -380,14 +380,14 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                               padding: EdgeInsets.all(24),
                               child: Column(
                                 children: [
-                                  _infoRow(title: "Species", value: ["Transform Pokémon"],),
-                                  _infoRow(title: "Height", value: ["0.30 m"],),
-                                  _infoRow(title: "Weight", value: ["4 kg"],),
+                                  _infoRow(title: "Species", value: [pokemon.species],),
+                                  _infoRow(title: "Height", value: ["${(pokemon.height / 10)} m"],),
+                                  _infoRow(title: "Weight", value: ["${(pokemon.weight / 10)} kg"],),
                                   _infoRow(title: "Abilities", value: pokemonAbilities,),
                                   _infoRow(subtitle: "Breeding"),
-                                  _infoRow(title: "Egg Groups", value: ["Ditto"],),
-                                  _infoRow(title: "Egg Cycle", value: [20.toString()],),
-                                  _infoRow(title: "Steps to Hatch", value: [255.toString()],),
+                                  _infoRow(title: "Egg Groups", value: pokemon.eggGroups,),
+                                  _infoRow(title: "Egg Cycle", value: [pokemon.eggCycle.toString()],),
+                                  _infoRow(title: "Steps to Hatch", value: ["${pokemon.eggCycle * 255}"],),
 
                                 ],
                               ),

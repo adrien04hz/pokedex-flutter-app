@@ -26,12 +26,18 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool keyboardVisible = MediaQuery.of(context).viewInsets.bottom != 0;
+
     return Scaffold(
-      floatingActionButton: AnimatedScale(
+      resizeToAvoidBottomInset: true,
+      floatingActionButton: 
+      keyboardVisible ? null :
+      AnimatedScale(
         duration: const Duration(milliseconds: 200),
         scale: _showAbout ? 0 : 1,
         child: FloatingActionButton(
           onPressed: () {
+            FocusScope.of(context).unfocus();
             setState(() {
               _showAbout = true;
             });
@@ -43,57 +49,63 @@ class _SearchScreenState extends State<SearchScreen> {
       backgroundColor: Color(bg),
       body: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(32.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              spacing: 64,
-              children: [
-                SizedBox(height: 48),
-                Image(
-                  image: AssetImage('assets/images/pokemon_logo.png'),
-                ),
-            
-                Text(
-                  'Search for Pokémon by name or using the \nNational Pokédex number.',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w200,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-            
-                TextField(
-                  cursorColor: Colors.black.withValues(alpha: 0.5),
-                  controller: _controller,
-                  decoration: InputDecoration(
-                    hoverColor: Colors.transparent,
-                    hintText: 'Find your Pokémon',
-                    hintStyle: TextStyle(
-                      color: Colors.grey.withValues(alpha: 0.5),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w100,
+          SizedBox.expand(
+            child: Padding(
+              padding: const EdgeInsets.all(32.0),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  spacing: 64,
+                  children: [
+                    SizedBox(height: 48),
+                    Image(
+                      image: AssetImage('assets/images/pokemon_logo.png'),
                     ),
-                    isDense: true,
-                    filled: true,
-                    fillColor: Colors.white,
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(32),
-                      borderSide: BorderSide(
-                        color: Colors.grey.withValues(alpha: 0.5),
-                        width: 1,
-                      )
+                
+                    Text(
+                      'Search for Pokémon by name or using the \nNational Pokédex number.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Montserrat',
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(32),
-                      borderSide: BorderSide(
-                        color: Colors.grey.withValues(alpha: 0.5),
-                        width: 1,
+                
+                    TextField(
+                      cursorColor: Colors.black.withValues(alpha: 0.5),
+                      controller: _controller,
+                      decoration: InputDecoration(
+                        hoverColor: Colors.transparent,
+                        hintText: 'Find your Pokémon...',
+                        hintStyle: TextStyle(
+                          color: Colors.grey.withValues(alpha: 0.5),
+                          fontSize: 14,
+                          fontFamily: 'Montserrat',
+                          fontWeight: FontWeight.w400,
+                        ),
+                        isDense: true,
+                        filled: true,
+                        fillColor: Colors.white,
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(32),
+                          borderSide: BorderSide(
+                            color: Colors.grey.withValues(alpha: 0.5),
+                            width: 1,
+                          )
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(32),
+                          borderSide: BorderSide(
+                            color: Colors.grey.withValues(alpha: 0.5),
+                            width: 1,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
 
