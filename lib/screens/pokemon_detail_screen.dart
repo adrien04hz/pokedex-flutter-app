@@ -73,12 +73,12 @@ class PokemonDetailScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: 18,
+        spacing: 24,
         children: [
 
           if (title != null)
           SizedBox(
-            width: 150,
+            width: 120,
             child: Text(
               title, 
               style: TextStyle(
@@ -108,7 +108,7 @@ class PokemonDetailScreen extends StatelessWidget {
               subtitle,
               style: TextStyle(
                 fontFamily: 'Montserrat',
-                fontSize: 20,
+                fontSize: 18,
                 fontWeight: FontWeight.w500,
                 color: Colors.black
               ),
@@ -127,14 +127,14 @@ class PokemonDetailScreen extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-              left: MediaQuery.of(context).size.width / 2 + 20,
-              top: MediaQuery.of(context).size.height /2 - 230,
+              left: MediaQuery.of(context).size.width / 2 - 30,
+              top: MediaQuery.of(context).size.height /2 - 210,
               child: Opacity(
                 opacity: 0.3,
                 child: Transform.rotate(
                   angle: 6.1626, // 45 grados en radianes
                   child: Transform.scale(
-                    scale: 1.2,
+                    scale: 1,
                     child: Image(
                       image: AssetImage('assets/images/game.png'),
                     ),
@@ -171,7 +171,7 @@ class PokemonDetailScreen extends StatelessWidget {
                       Text(
                         pokemonName,
                         style: TextStyle(
-                          fontSize: 48,
+                          fontSize: 40,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
                           fontFamily: 'Montserrat',
@@ -195,11 +195,11 @@ class PokemonDetailScreen extends StatelessWidget {
             ),
 
             Positioned(
-              top: MediaQuery.of(context).size.height /2 - 140,
-              left: MediaQuery.of(context).size.width /2 - 125,
+              top: MediaQuery.of(context).size.height /2 - 130,
+              left: MediaQuery.of(context).size.width /2 - 120,
               child: SvgPicture.network(
                   'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/dream-world/132.svg',
-                  width: 250,
+                  width: 240,
               ),
             ),
 
@@ -226,7 +226,7 @@ class PokemonDetailScreen extends StatelessWidget {
               left: 24,
               child: Row(
                 children: pokemonTypes.map((type) => Padding(
-                  padding: const EdgeInsets.only(right: 10.0, top: 150.0),
+                  padding: const EdgeInsets.only(right: 10.0, top: 140.0),
                   child: TypeBadge(type: type),
                 )).toList(),
               ),
@@ -366,7 +366,7 @@ class TypeBadge extends StatelessWidget {
       child: Text(
         type,
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 12,
           fontWeight: FontWeight.w400,
           color: Colors.white,
           fontFamily: 'Montserrat',
