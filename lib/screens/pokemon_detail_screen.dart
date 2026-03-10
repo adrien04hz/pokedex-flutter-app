@@ -174,7 +174,8 @@ class PokemonDetailScreen extends StatelessWidget {
                       ),
                   
                       Text(
-                        '#$pokemonId',
+                        pokemonId.toString().length == 1 ? '#00$pokemonId' :
+                        pokemonId.toString().length == 2 ? '#0$pokemonId' :  '#$pokemonId',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w500,
