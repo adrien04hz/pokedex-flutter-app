@@ -3,7 +3,15 @@ import 'package:gallery_app/constants/constants.dart' as constants;
 import 'package:flutter_svg/flutter_svg.dart';
 
 
-class PokemonDetailScreen extends StatelessWidget {
+class PokemonDetailScreen extends StatefulWidget {
+  const PokemonDetailScreen({super.key});
+
+  @override
+  State<PokemonDetailScreen> createState() => _PokemonDetailScreenState();
+}
+
+class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
+  int currentImageIndex = 0;
 
   final int pokemonId = 132;
   final String pokemonName = 'Ditto';
@@ -17,8 +25,6 @@ class PokemonDetailScreen extends StatelessWidget {
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png',
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/132.png'
   ];
-
-  PokemonDetailScreen({super.key});
 
   int colorBG() {
     switch( pokemonTypes[0].toLowerCase() ) {
@@ -61,6 +67,18 @@ class PokemonDetailScreen extends StatelessWidget {
       default:
         return constants.normal;
     }
+  }
+
+  void _previousImage() {
+    setState(() {
+      currentImageIndex = (currentImageIndex - 1) % images.length;
+    });
+  }
+
+  void _nextImage() {
+    setState(() {
+      currentImageIndex = (currentImageIndex + 1) % images.length;
+    });
   }
 
   Widget _infoRow(
@@ -435,7 +453,64 @@ class PokemonDetailScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Center(child: Text("Gallery")),
+                          
+                          SingleChildScrollView(
+                            child: Padding(
+                              padding: EdgeInsets.all(24),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _infoRow(
+                                    mainTitle: "Gallery (${images.length})",
+                                  ),
+
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      FloatingActionButton(
+                                        onPressed: _previousImage,
+                                        backgroundColor: Colors.transparent,
+                                        foregroundColor: Colors.black,
+                                        elevation: 0,
+                                        hoverColor: Colors.transparent,
+                                        focusColor: Colors.transparent,
+                                        splashColor: Colors.transparent,
+                                        hoverElevation: 0,
+                                        highlightElevation: 0,
+                                        shape: CircleBorder(),
+                                        child: Icon(Icons.arrow_back_ios, size: 16),
+                                      ),
+
+                                      SizedBox(
+                                        width: 200,
+                                        height: 200,
+                                        child: Image.network(
+                                          images[currentImageIndex],
+                                          fit: BoxFit.contain,
+                                        ),
+                                      ),
+
+
+                                      FloatingActionButton(
+                                        onPressed: _nextImage,
+                                        backgroundColor: Colors.transparent,
+                                        foregroundColor: Colors.black,
+                                        elevation: 0,
+                                        hoverColor: Colors.transparent,
+                                        focusColor: Colors.transparent,
+                                        splashColor: Colors.transparent,
+                                        hoverElevation: 0,
+                                        highlightElevation: 0,
+                                        shape: CircleBorder(),
+                                        child: Icon(Icons.arrow_forward_ios, size: 16),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
