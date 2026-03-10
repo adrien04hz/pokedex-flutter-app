@@ -10,6 +10,7 @@ class PokemonDetailScreen extends StatelessWidget {
   final List<String> pokemonTypes = ['Normal', 'Water', 'Fire'];
   final List<String> pokemonAbilities = ['Limber', 'Imposter'];
   final List<String> moves = ['Transform', 'Struggle', 'Double-Edge', 'Metronome'];
+  final List<int> stats = [120, 48, 48, 48, 48, 48];
   final List<String> images = [
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/132.png',
     'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/132.png',
@@ -66,7 +67,8 @@ class PokemonDetailScreen extends StatelessWidget {
     {
       String? title, 
       List<String>? value, 
-      String? subtitle
+      String? subtitle,
+      int? stat,
     }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -113,6 +115,46 @@ class PokemonDetailScreen extends StatelessWidget {
                 color: Colors.black
               ),
             ),
+          ),
+
+          if (stat != null)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 30,
+                child: Text(
+                  stat.toString(),
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.black
+                  ),
+                ),
+              ),
+
+              SizedBox(width: 10),
+
+              Container(
+                width: 120,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: Colors.grey[300],
+                  borderRadius: BorderRadius.circular(3),
+                ),
+                child: FractionallySizedBox(
+                  alignment: Alignment.centerLeft,
+                  widthFactor: stat / 255, // Assuming 255 is the max stat value
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.blue,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -319,14 +361,34 @@ class PokemonDetailScreen extends StatelessWidget {
                               padding: EdgeInsets.all(24),
                               child: Column(
                                 children: [
-                                  _infoRow(title: "Species", value: ["Transform Pokémon"],),
-                                  _infoRow(title: "Height", value: ["0.30 m"],),
-                                  _infoRow(title: "Weight", value: ["4 kg"],),
-                                  _infoRow(title: "Abilities", value: pokemonAbilities,),
-                                  _infoRow(subtitle: "Breeding"),
-                                  _infoRow(title: "Egg Groups", value: ["Ditto"],),
-                                  _infoRow(title: "Egg Cycle", value: [20.toString()],),
-                                  _infoRow(title: "Steps to Hatch", value: [255.toString()],),
+                                  _infoRow(
+                                    title: "HP",
+                                    stat: stats[0],
+                                  ),
+                                  _infoRow(
+                                    title: "Attack",
+                                    stat: stats[1],
+                                  ),
+                                  _infoRow(
+                                    title: "Defense",
+                                    stat: stats[2],
+                                  ),
+                                  _infoRow(
+                                    title: "Sp. Atk",
+                                    stat: stats[3],
+                                  ),
+                                  _infoRow(
+                                    title: "Sp. Def",
+                                    stat: stats[4],
+                                  ),
+                                  _infoRow(
+                                    title: "Speed",
+                                    stat: stats[5],
+                                  ),
+                                  _infoRow(
+                                    title: "Total",
+                                    value: [stats.reduce((a, b) => a + b).toString()],
+                                  ),
 
                                 ],
                               ),
