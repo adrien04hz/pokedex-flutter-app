@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gallery_app/constants/constants.dart' as constants;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gallery_app/models/pokemon.dart';
 
 
 class PokemonDetailScreen extends StatefulWidget {
-  const PokemonDetailScreen({super.key});
+
+  final Pokemon pokemon;
+  const PokemonDetailScreen({super.key, required this.pokemon});
 
   @override
   State<PokemonDetailScreen> createState() => _PokemonDetailScreenState();
@@ -13,18 +16,21 @@ class PokemonDetailScreen extends StatefulWidget {
 class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
   int currentImageIndex = 0;
 
-  final int pokemonId = 132;
-  final String pokemonName = 'Ditto';
-  final List<String> pokemonTypes = ['Normal', 'Water', 'Fire'];
-  final List<String> pokemonAbilities = ['Limber', 'Imposter'];
-  final List<String> moves = ['Transform', 'Struggle', 'Double-Edge', 'Metronome'];
-  final List<int> stats = [120, 48, 48, 48, 48, 48];
-  final List<String> images = [
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/132.png',
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/132.png',
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png',
-    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/132.png'
-  ];
+  late Pokemon pokemon;
+
+  @override
+  void initState() {
+    super.initState();
+    pokemon = widget.pokemon;
+  }
+
+  int get pokemonId => pokemon.id;
+  String get pokemonName => pokemon.name;
+  List<String> get pokemonTypes => pokemon.types;
+  List<String> get pokemonAbilities => pokemon.abilities;
+  List<String> get moves => pokemon.moves;
+  List<int> get stats => pokemon.stats;
+  List<String> get images => pokemon.imageURLs;
 
   int colorBG() {
     switch( pokemonTypes[0].toLowerCase() ) {
@@ -244,7 +250,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
-                        pokemonName,
+                        pokemonName[0].toUpperCase() + pokemonName.substring(1),
                         style: TextStyle(
                           fontSize: 40,
                           fontWeight: FontWeight.w600,
