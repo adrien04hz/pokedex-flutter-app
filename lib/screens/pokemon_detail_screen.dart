@@ -62,7 +62,12 @@ class PokemonDetailScreen extends StatelessWidget {
     }
   }
 
-  Widget _infoRow(String? title, List<String>? value, String? subtitle) {
+  Widget _infoRow(
+    {
+      String? title, 
+      List<String>? value, 
+      String? subtitle
+    }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -293,20 +298,38 @@ class PokemonDetailScreen extends StatelessWidget {
                             padding: EdgeInsets.all(24),
                             child: Column(
                               children: [
-                                _infoRow("Species", ["Transform Pokémon"], null),
-                                _infoRow("Height", ["0.30 m"], null),
-                                _infoRow("Weight", ["4 kg"], null),
-                                _infoRow("Abilities", pokemonAbilities, null),
-                                _infoRow(null, null, "Breeding"),
-                                _infoRow("Egg Groups", ["Ditto"], null),
-                                _infoRow("Egg Cycle", [20.toString()], null),
-                                _infoRow("Steps to Hatch", [255.toString()], null),
+                                _infoRow(title: "Species", value: ["Transform Pokémon"],),
+                                _infoRow(title: "Height", value: ["0.30 m"],),
+                                _infoRow(title: "Weight", value: ["4 kg"],),
+                                _infoRow(title: "Abilities", value: pokemonAbilities,),
+                                _infoRow(subtitle: "Breeding"),
+                                _infoRow(title: "Egg Groups", value: ["Ditto"],),
+                                _infoRow(title: "Egg Cycle", value: [20.toString()],),
+                                _infoRow(title: "Steps to Hatch", value: [255.toString()],),
 
                               ],
                             ),
                           ),
 
-                          Center(child: Text("Base Stats")),
+
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Column(
+                              children: [
+                                _infoRow(title: "Species", value: ["Transform Pokémon"],),
+                                _infoRow(title: "Height", value: ["0.30 m"],),
+                                _infoRow(title: "Weight", value: ["4 kg"],),
+                                _infoRow(title: "Abilities", value: pokemonAbilities,),
+                                _infoRow(subtitle: "Breeding"),
+                                _infoRow(title: "Egg Groups", value: ["Ditto"],),
+                                _infoRow(title: "Egg Cycle", value: [20.toString()],),
+                                _infoRow(title: "Steps to Hatch", value: [255.toString()],),
+
+                              ],
+                            ),
+                          ),
+                          
+                          
                           Center(child: Text("Moves")),
                           Center(child: Text("Gallery")),
                         ],
